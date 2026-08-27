@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+build/
+test_output/
+_dbg.pdf
+*.tmp.pdf
+docs_screenshot_tmp.png
+packaged-window-check.png
+*.log
