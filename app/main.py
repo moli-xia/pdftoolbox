@@ -27,7 +27,7 @@ import core
 from core import PDFToolError
 
 APP_TITLE = "PDF 工具箱"
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 ICON_RELATIVE_PATH = os.path.join("assets", "icon.ico")
 
 FONT = ("Microsoft YaHei UI", 10)

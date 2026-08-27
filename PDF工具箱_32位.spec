@@ -1,8 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('assets\\icon.ico', 'assets')]
-binaries = [('D:/Test/py38/win32/python3.dll', 'pymupdf')]
+datas = [('D:\\Code\\pdftoolbox\\assets\\icon.ico', 'assets')]
+binaries = [('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-conio-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-convert-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-environment-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-filesystem-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-heap-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-locale-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-math-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-multibyte-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-private-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-process-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-runtime-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-stdio-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-string-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-time-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\api-ms-win-crt-utility-l1-1-0.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\msvcp140.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\python3.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\ucrtbase.dll', 'pymupdf'), ('D:\\Code\\pdftoolbox\\assets\\runtimes\\x86\\vcruntime140.dll', 'pymupdf')]
 hiddenimports = []
 tmp_ret = collect_all('pymupdf')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
@@ -14,8 +14,8 @@ block_cipher = None
 
 
 a = Analysis(
-    ['app\\main.py'],
-    pathex=['app'],
+    ['D:\\Code\\pdftoolbox\\app\\main.py'],
+    pathex=['D:\\Code\\pdftoolbox\\app'],
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
@@ -50,5 +50,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['assets\\icon.ico'],
+    icon=['D:\\Code\\pdftoolbox\\assets\\icon.ico'],
 )

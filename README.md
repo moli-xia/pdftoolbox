@@ -15,8 +15,7 @@
 | `PDF工具箱_64位.exe`（29 MB） | Win7 SP1 64 位 及以上所有 64 位系统（Win8/10/11） |
 | `PDF工具箱_32位.exe`（28 MB） | Win7 SP1 32/64 位 及以上所有系统（含 32 位系统） |
 
-- 双击即可运行，无需安装 Python 或其他依赖
-- Windows 7 需 SP1；如系统未装过 KB2999226（通用 C 运行时），先通过 Windows Update 安装
+- 双击即可运行，**所需运行库（VC++ / UCRT）已全部内置**，Win7 无需安装任何补丁或组件（仅需 SP1）
 - 32 位版本受约 2 GB 内存限制，处理上千页超大文档建议用 64 位版
 - 处理完成后可选择打开所在文件夹，输出文件会自动选中高亮
 
@@ -63,6 +62,21 @@
 依赖组合：PyMuPDF 1.24 + PyInstaller 5.13 + pyinstaller-hooks-contrib 最新版。
 构建产物同时兼容 Win7 SP1 与 Win8/10/11，无需为新版系统单独构建。
 
+### 一键构建（推荐）
+
+双击 `双击构建.bat` 或执行 `python build.py`。脚本自动完成：
+
+1. **集成运行库**：从本机收集最新版 VC++ 运行库与 UCRT（优先取 Windows Kits
+   官方再分发目录，回退到 System32/SysWOW64），连同 python3.dll 一起放进包内
+   `pymupdf\` 目录与 `_extra.pyd` 同层 —— Windows 加载扩展模块时优先搜索其所在
+   目录，保证目标机无论系统运行库多旧，都用程序内置的新副本。这是解决 Win7 上
+   “DLL load failed while importing _extra: 找不到指定的程序”（系统旧版运行库
+   缺少新导出函数）的关键；
+2. 分别调用两套 Python 3.8 环境打包 64 位 / 32 位 exe；
+3. 校验归档内关键二进制齐全并输出结果。
+
+手动准备环境并构建：
+
 ```bash
 # 构建环境（静默安装到指定目录）
 python-3.8.10-amd64.exe /quiet InstallAllUsers=0 TargetDir=D:\py38\amd64 Include_launcher=0
@@ -72,28 +86,12 @@ python-3.8.10.exe       /quiet InstallAllUsers=0 TargetDir=D:\py38\win32 Include
 D:\py38\amd64\python.exe -m pip install "pymupdf<1.25" "pyinstaller==5.13.2" -U pyinstaller-hooks-contrib tkinterdnd2
 D:\py38\win32\python.exe -m pip install "pymupdf<1.25" "pyinstaller==5.13.2" -U pyinstaller-hooks-contrib tkinterdnd2
 
+# 构建：自动收集运行库、注入应用图标并校验两个 EXE
+python build.py
+
 # 测试
 D:\py38\amd64\python.exe run_tests.py
 D:\py38\amd64\python.exe button_audit.py
-
-# 打包（关键参数）
-#   --collect-all pymupdf          收齐 mupdfcpp DLL 等二进制
-#   --collect-all tkinterdnd2      收齐拖拽扩展（tkdnd）二进制
-#   --add-binary "...python3.dll;pymupdf"
-#       PyMuPDF 的 _extra.pyd 依赖稳定 ABI 转发库 python3.dll，
-#       钩子库会把它错误地放进 win32\/amd64\ 子目录（加载器搜不到），
-#       必须显式放进 pymupdf\ 目录与 _extra.pyd 同层才能加载
-D:\py38\amd64\python.exe -m PyInstaller --noconfirm --onefile --windowed ^
-    --name "PDF工具箱_64位" --icon assets/icon.ico --paths app ^
-    --add-data "assets/icon.ico;assets" ^
-    --collect-all pymupdf --collect-all tkinterdnd2 ^
-    --add-binary "D:\py38\amd64\python3.dll;pymupdf" app/main.py
-
-D:\py38\win32\python.exe -m PyInstaller --noconfirm --onefile --windowed ^
-    --name "PDF工具箱_32位" --icon assets/icon.ico --paths app ^
-    --add-data "assets/icon.ico;assets" ^
-    --collect-all pymupdf --collect-all tkinterdnd2 ^
-    --add-binary "D:\py38\win32\python3.dll;pymupdf" app/main.py
 ```
 
 代码通过 `try: import pymupdf / except: import fitz` 双导入兼容新旧两代 PyMuPDF。
@@ -105,12 +103,15 @@ pdftoolbox/
 ├── app/
 │   ├── core.py      # PDF 处理核心（基于 PyMuPDF，与界面解耦，兼容 1.24/1.28）
 │   └── main.py      # tkinter 图形界面（左侧导航 + 功能面板）
-├── assets/icon.ico  # 应用图标
+├── assets/
+│   ├── icon.ico     # 应用图标
+│   └── runtimes/    # 构建时暂存的内置运行库（x64 / x86）
 ├── docs/screenshots/main-window.png  # README 界面截图
+├── build.py         # 一键构建（自动集成运行库）
+├── 双击构建.bat     # Windows 下双击即可构建
 ├── run_tests.py     # 核心功能自动化测试（17 项）
 ├── button_audit.py  # 按钮有效性审计（23 项，含拖拽与回归）
 ├── make_icon.py     # 图标生成脚本
-├── py38/            # 构建用 Python 3.8.10（amd64 + win32 两套）
 └── dist/            # 两个成品 exe（64 位 + 32 位，均兼容 Win7 SP1 及以上）
 ```
 
