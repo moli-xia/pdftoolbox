@@ -85,11 +85,13 @@ D:\py38\amd64\python.exe button_audit.py
 #       必须显式放进 pymupdf\ 目录与 _extra.pyd 同层才能加载
 D:\py38\amd64\python.exe -m PyInstaller --noconfirm --onefile --windowed ^
     --name "PDF工具箱_64位" --icon assets/icon.ico --paths app ^
+    --add-data "assets/icon.ico;assets" ^
     --collect-all pymupdf --collect-all tkinterdnd2 ^
     --add-binary "D:\py38\amd64\python3.dll;pymupdf" app/main.py
 
 D:\py38\win32\python.exe -m PyInstaller --noconfirm --onefile --windowed ^
     --name "PDF工具箱_32位" --icon assets/icon.ico --paths app ^
+    --add-data "assets/icon.ico;assets" ^
     --collect-all pymupdf --collect-all tkinterdnd2 ^
     --add-binary "D:\py38\win32\python3.dll;pymupdf" app/main.py
 ```
